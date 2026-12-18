@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sh01_gm_toolbar
 // @namespace    http://tampermonkey.net/
-// @version      0.2.4
+// @version      0.2.5
 // @description  SH01-GM-页面工具
 // @author       dong.luo@happyelements.com
 // @include      /^http[s]*:\/\/.*\.happyelements\.net\/royal.*$/
@@ -35,6 +35,14 @@
     ,{path: '/gm/index', selector: '#selectEnv_envDesc'}
     ,{path: '/gm/selectEnv.action', selector: '#selectEnv_envDesc'}
   ];
+
+  // 页面元素隐藏规则：页面路径 -> 需要隐藏的选择器
+  var HIDE_RULES = [
+    {path: '/gm/newUserData/getUserData', selector: '#fixFullLivesTimeByUidFile'}
+  ];
+
+  // 隐藏指定页面中的元素
+  hidePageElements();
 
   // NewUserDataAction#modelDAOMap：模块名(key) -> Model 类名（不带 Model 后缀）
   var MODEL_NAME_MAP = {
@@ -568,6 +576,31 @@
     });
 
     refresh();
+  }
+
+  // 隐藏指定页面中的元素
+  function hidePageElements() {
+    var pageUrl = window.location.pathname;
+    var selectors = [];
+    HIDE_RULES.forEach(function (rule) {
+      if (pageUrl.indexOf(rule.path) != -1) {
+        selectors.push(rule.selector);
+      }
+    });
+    if (selectors.length === 0) {
+      return;
+    }
+
+    var selector = selectors.join(',');
+    var $targets = $(selector);
+    if ($targets.length > 0) {
+      $targets.hide();
+    } else if (document.readyState === 'loading') {
+      // DOM 未就绪时等加载完成再隐藏
+      $(function () {
+        $(selector).hide();
+      });
+    }
   }
 
   // 将 #getUserData_modelName 的 option 文本改为 "ModelName - 原选项名"
