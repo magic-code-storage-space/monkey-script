@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sh01_gm_toolbar
 // @namespace    http://tampermonkey.net/
-// @version      0.2.3
+// @version      0.2.4
 // @description  SH01-GM-页面工具
 // @author       dong.luo@happyelements.com
 // @include      /^http[s]*:\/\/.*\.happyelements\.net\/royal.*$/
@@ -416,11 +416,11 @@
       var style = document.createElement('style');
       style.id = 'ld-select2-style';
       style.textContent =
-        '.select2-container{min-width:120px; max-width:400px;}' +
+        '.select2-container{min-width:120px; max-width:500px;}' +
         '.select2-container--default .select2-selection--single{height:30px; line-height:28px;}' +
         '.select2-container--default .select2-selection--single .select2-selection__arrow{height:28px;}' +
         '.select2-results__option{font-size:14px;}' +
-        '.select2-container .select2-results > .select2-results__options{max-height:400px !important;}' +
+        '.select2-container .select2-results > .select2-results__options{max-height:500px !important;}' +
         '.ld-shortcut{font-size:12px; padding:5px 0;}' +
         '.ld-shortcut a{color:#0366d6; text-decoration:none; height:22px; line-height:22px;}' +
         '.ld-shortcut a:visited,.ld-shortcut a:link{color:#0366d6;}' +
