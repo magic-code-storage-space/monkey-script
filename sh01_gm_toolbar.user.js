@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         sh01_gm_toolbar
 // @namespace    http://tampermonkey.net/
-// @version      0.2.5
+// @version      0.2.6
 // @description  SH01-GM-页面工具
 // @author       dong.luo@happyelements.com
 // @include      /^http[s]*:\/\/.*\.happyelements\.net\/royal.*$/
@@ -434,7 +434,9 @@
         '.ld-shortcut a:visited,.ld-shortcut a:link{color:#0366d6;}' +
         '.ld-shortcut a:hover{text-decoration:underline; color:#ff0000;}' +
         '.ld-shortcut .action span{padding:2px 5px;}' +
-        '.ld-shortcut .list span{text-align:center; display:inline-block; padding:2px 6px; margin:1px 2px; border:1px solid #c8e1ff; background-color:#f1f8ff;}';
+        '.ld-shortcut .list span{position:relative; text-align:center; display:inline-block; padding:2px 16px 2px 6px; margin:1px 2px; border:1px solid #c8e1ff; background-color:#f1f8ff;}' +
+        '.ld-shortcut .shortcut-del-one{position:absolute; top:2px; right:2px; line-height:1; height:auto; font-size:12px; color:#999999; font-weight:bold;}' +
+        '.ld-shortcut .shortcut-del-one:hover{color:#ff0000; text-decoration:none;}';
       document.head.appendChild(style);
     }
   }
@@ -520,6 +522,9 @@
         .attr('data-val', val)
         .text($opt.text())
         .appendTo($span);
+      $('<a href="#" class="shortcut-del-one" title="删除该快捷项">×</a>')
+        .attr('data-val', val)
+        .appendTo($span);
       return $span;
     }
 
@@ -572,6 +577,23 @@
       e.preventDefault();
       var val = $(this).attr('data-val');
       $select.val(val).trigger('change');
+      return false;
+    });
+
+    // 单项删除：点击快捷项后的 × 单独移除该项
+    $bar.on('click', '.shortcut-del-one', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var val = $(this).attr('data-val');
+      var arr = shortcutLoad($select);
+      var newArr = [];
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i] !== val) {
+          newArr.push(arr[i]); // 按值过滤，兼容异常重复数据
+        }
+      }
+      shortcutSave($select, newArr);
+      $(this).closest('span').remove(); // 只移除当前这一项
       return false;
     });
 
